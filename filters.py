@@ -1,7 +1,3 @@
-        
-from re import sub
-
-
 def gsm8kfilter(document, record):
     '''
     gsm8k fields: ['messages']
