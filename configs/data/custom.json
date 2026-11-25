@@ -1,0 +1,15 @@
+{
+  "comment": "Our custom example, copied from example_math_:code.json",
+  "pretrain": {
+    "fineweb": {"registry": "fineweb", "num_shards": 4},
+    "finemath": {"registry": "finemath", "num_shards": 5},
+    "codeparrot": {"registry": "codeparrot", "num_shards": 4}
+  },
+  "sft": {
+    "gsm8k": {"registry": "gsm8k", "filter": "filters:gsm8kfilter"},
+    "mbpp": {"registry": "mbpp", "filter": "filters:mbppfilter"},
+    "tinygsm": {"registry": "tinygsm", "max_docs": 200000, "filter": "filters:tinygsmfilter"},
+    "metamathqa": {"registry": "metamathqa"},
+    "smoltalk": {"registry": "smoltalk", "max_docs": 23000}
+  }
+}
