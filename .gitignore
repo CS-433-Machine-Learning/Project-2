@@ -1,6 +1,7 @@
 /project_description_BuildYourOwnLLM.pdf
 /LICENSE
-/nanochat
+/nanochat/*
+!/nanochat/dataloader.py
 /scripts
 /tasks
 /data
