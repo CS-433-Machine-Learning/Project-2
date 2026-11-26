@@ -2,8 +2,10 @@
   "comment": "Our custom example, copied from example_math_:code.json",
   "pretrain": {
     "fineweb": {"registry": "fineweb", "num_shards": 4},
-    "finemath": {"registry": "finemath", "num_shards": 5},
-    "codeparrot": {"registry": "codeparrot", "num_shards": 4}
+    "web_propre": {"registry": "fineweb", "num_shards": 5, "filter": "filters:web_propre",
+                   "notes": "language_score >= 0.9 et >= 200 tokens, voir analysis/explore_fineweb.py"},
+    "finemath": {"registry": "finemath", "num_shards": 16},
+    "codeparrot": {"registry": "codeparrot", "num_shards": 10}
   },
   "sft": {
     "gsm8k": {"registry": "gsm8k", "filter": "filters:gsm8kfilter"},
