@@ -1,0 +1,119 @@
+{
+  "reglages": {
+    "lignes": 100000,
+    "chauffe": 20000,
+    "T": 1024
+  },
+  "melanges": {
+    "M0 web seul": {
+      "part_gardee_totale": 0.6639545537423471,
+      "sources": {
+        "fineweb": {
+          "poids": 1.0,
+          "plafond": 0.7121398266289269,
+          "part_gardee": 0.6639545537423471,
+          "part_entrainee": 1.0,
+          "fichiers_run_baseline": 2.7505369972438016,
+          "fichiers_run_final d12": 7.980724772305879
+        }
+      }
+    },
+    "maths seules": {
+      "part_gardee_totale": 0.44532638281238623,
+      "sources": {
+        "finemath": {
+          "poids": 1.0,
+          "plafond": 0.4754679428287754,
+          "part_gardee": 0.44532638281238623,
+          "part_entrainee": 1.0,
+          "fichiers_run_baseline": 17.408777477875518,
+          "fichiers_run_final d12": 50.51183162141154
+        }
+      }
+    },
+    "code seul": {
+      "part_gardee_totale": 0.18270643715579565,
+      "sources": {
+        "codeparrot": {
+          "poids": 1.0,
+          "plafond": 0.19275661378753345,
+          "part_gardee": 0.18270643715579565,
+          "part_entrainee": 1.0,
+          "fichiers_run_baseline": 31.04402957273648,
+          "fichiers_run_final d12": 90.07472216937934
+        }
+      }
+    },
+    "M1 web + maths (70/30)": {
+      "part_gardee_totale": 0.5971488375335896,
+      "sources": {
+        "fineweb": {
+          "poids": 0.7,
+          "plafond": 0.7121398266289269,
+          "part_gardee": 0.6633668237594749,
+          "part_entrainee": 0.777623177748399,
+          "fichiers_run_baseline": 2.1407763271713125,
+          "fichiers_run_final d12": 6.21149494929252
+        },
+        "finemath": {
+          "poids": 0.3,
+          "plafond": 0.4754679428287754,
+          "part_gardee": 0.44264020300652407,
+          "part_entrainee": 0.222376822251601,
+          "fichiers_run_baseline": 3.894801806244138,
+          "fichiers_run_final d12": 11.300826452965946
+        }
+      }
+    },
+    "M2 web + code (80/20)": {
+      "part_gardee_totale": 0.5692432990462767,
+      "sources": {
+        "fineweb": {
+          "poids": 0.8,
+          "plafond": 0.7121398266289269,
+          "part_gardee": 0.6669321371541133,
+          "part_entrainee": 0.937289399132507,
+          "fichiers_run_baseline": 2.5665392181045035,
+          "fichiers_run_final d12": 7.446852428288067
+        },
+        "codeparrot": {
+          "poids": 0.2,
+          "plafond": 0.19275661378753345,
+          "part_gardee": 0.1784879466149302,
+          "part_entrainee": 0.06271060086749304,
+          "fichiers_run_baseline": 1.9928013373883349,
+          "fichiers_run_final d12": 5.782143274391911
+        }
+      }
+    },
+    "M3 les trois (50/30/20)": {
+      "part_gardee_totale": 0.5011081280812987,
+      "sources": {
+        "fineweb": {
+          "poids": 0.5,
+          "plafond": 0.7121398266289269,
+          "part_gardee": 0.6640170432863032,
+          "part_entrainee": 0.6625486657228742,
+          "fichiers_run_baseline": 1.8221931178299906,
+          "fichiers_run_final d12": 5.287120940370351
+        },
+        "finemath": {
+          "poids": 0.3,
+          "plafond": 0.4754679428287754,
+          "part_gardee": 0.44446787465976473,
+          "part_entrainee": 0.2660909989795587,
+          "fichiers_run_baseline": 4.641266506547432,
+          "fichiers_run_final d12": 13.466705090967169
+        },
+        "codeparrot": {
+          "poids": 0.2,
+          "plafond": 0.19275661378753345,
+          "part_gardee": 0.17879622020108824,
+          "part_entrainee": 0.07136033529756705,
+          "fichiers_run_baseline": 2.2637605420256266,
+          "fichiers_run_final d12": 6.568335512089508
+        }
+      }
+    }
+  }
+}

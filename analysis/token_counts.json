@@ -1,0 +1,45 @@
+{
+  "fineweb": {
+    "documents": 4182360,
+    "tokens": 2891199617,
+    "tokens_par_fichier": 722799904.25,
+    "longueur_moyenne": 691.2842550617355,
+    "longueur_mediane": 402.0,
+    "longueur_p90": 1341.0,
+    "longueur_p99": 4939.0,
+    "longueur_max": 156703,
+    "part_docs_trop_longs": 0.15963188247783547,
+    "part_tokens_dans_docs_trop_longs": 0.5245539478085784,
+    "plafond_tokens_utilisables": 0.7121398266289269,
+    "caracteres_par_token": 4.433272478703441,
+    "ratio_nos_tokens_sur_gpt2": 0.9932594268812435
+  },
+  "finemath": {
+    "documents": 102680,
+    "tokens": 170265725,
+    "tokens_par_fichier": 170265725.0,
+    "longueur_moyenne": 1658.2170335021426,
+    "longueur_mediane": 931.0,
+    "longueur_p90": 3136.0,
+    "longueur_p99": 12102.629999999976,
+    "longueur_max": 379407,
+    "part_docs_trop_longs": 0.4488605375925204,
+    "part_tokens_dans_docs_trop_longs": 0.8019879279872681,
+    "plafond_tokens_utilisables": 0.4754679428287754,
+    "caracteres_par_token": 3.026068897626979
+  },
+  "codeparrot": {
+    "documents": 47796,
+    "tokens": 232724440,
+    "tokens_par_fichier": 232724440.0,
+    "longueur_moyenne": 4869.119591597623,
+    "longueur_mediane": 2120.0,
+    "longueur_p90": 10577.0,
+    "longueur_p99": 42694.85000000011,
+    "longueur_max": 399328,
+    "part_docs_trop_longs": 0.7407105197087622,
+    "part_tokens_dans_docs_trop_longs": 0.9631706064047248,
+    "plafond_tokens_utilisables": 0.19275661378753345,
+    "caracteres_par_token": 2.063682945332493
+  }
+}
