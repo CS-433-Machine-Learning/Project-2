@@ -1,3 +1,6 @@
+import warnings
+
+
 def gsm8kfilter(document, record):
     '''
     gsm8k fields: ['messages']
@@ -77,3 +80,63 @@ def tinygsmfilter(document, record):
 def web_propre(document, record):
     """Garde les pages FineWeb sûres d'être en anglais et pas trop courtes (voir analysis/explore_fineweb.py)."""
     return record["language_score"] >= 0.9 and record["token_count"] >= 200
+
+
+# SFT filters for MetaMathQA, SmolTalk and Magicoder
+# For SFT data, `record` is only the conversation {"messages": [...]}, so the rules look at the text
+
+def metamath_plain(document, record):
+    #Drop the SV and FOBAR problems, which ask for an "unknown variable"
+
+    question = record["messages"][0]["content"]
+    return "unknown variable" not in question.lower()
+
+
+def smoltalk_code(document, record):
+    # Keep single questions that ask for a Python function and get Python code back
+    
+    questions = [m["content"] for m in record["messages"] if m["role"] == "user"]
+    answers = [m["content"] for m in record["messages"] if m["role"] == "assistant"]
+    if len(questions) != 1:
+        return False
+    asks_for_python_function = "python function" in questions[0].lower()
+    return asks_for_python_function and "```python" in answers[0]
+
+
+ALLOWED_IMPORTS = ["typing", "math", "re", "collections", "itertools", "functools", "heapq", "bisect", "string"]
+
+
+def magicoder_short(document, record):
+    # Keep short answers with one or two functions, no classes and only simple imports
+
+    answer = record["messages"][1]["content"]
+    parts = answer.split("```")
+    if len(parts) < 3:
+        return False
+    code_block = parts[1]
+    code = code_block.split("\n", 1)[-1]  # drop the first line of the block, e.g. "python"
+
+    try:
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore")
+            compile(code, "magicoder", "exec")
+    except SyntaxError:
+        return False
+
+    lines = [line.strip() for line in code.split("\n")]
+    code_lines = [line for line in lines if line != "" and not line.startswith("#")]
+
+    number_of_functions = sum(line.startswith("def ") for line in code_lines)
+    has_class = any(line.startswith("class ") for line in code_lines)
+
+    imported_modules = []
+    for line in code_lines:
+        if line.startswith("import ") or line.startswith("from "):
+            module = line.split()[1]  # "import numpy as np" -> "numpy"
+            imported_modules.append(module.split(".")[0])  # "os.path" -> "os"
+    only_allowed_imports = all(module in ALLOWED_IMPORTS for module in imported_modules)
+
+    return (1 <= number_of_functions <= 2
+            and not has_class
+            and only_allowed_imports
+            and len(code_lines) <= 15)
