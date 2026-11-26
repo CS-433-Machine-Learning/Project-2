@@ -73,3 +73,7 @@ def tinygsmfilter(document, record):
     if prompt.count('\n') > 3 + max_loc:
         return 0
     return 1
+
+def web_propre(document, record):
+    """Garde les pages FineWeb sûres d'être en anglais et pas trop courtes (voir analysis/explore_fineweb.py)."""
+    return record["language_score"] >= 0.9 and record["token_count"] >= 200
