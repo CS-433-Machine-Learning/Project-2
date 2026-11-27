@@ -11,7 +11,7 @@
     "gsm8k": {"registry": "gsm8k", "filter": "filters:gsm8kfilter"},
     "mbpp": {"registry": "mbpp", "filter": "filters:mbppfilter"},
     "tinygsm": {"registry": "tinygsm", "max_docs": 200000, "filter": "filters:tinygsmfilter"},
-    "metamathqa": {"registry": "metamathqa"},
-    "smoltalk": {"registry": "smoltalk", "max_docs": 23000}
+    "metamathqa": {"registry": "metamathqa", "filter": "filters:metamath_plain"},
+    "smoltalk": {"registry": "smoltalk", "max_docs": 23000, "filter": "filters:smoltalk_code"}
   }
 }
