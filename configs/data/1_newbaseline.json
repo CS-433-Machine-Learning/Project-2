@@ -1,0 +1,16 @@
+{
+  "comment": "NewBaseline: Pretraining sources and the baseline's SFT data (no SFT filters)",
+  "pretrain": {
+    "fineweb": {"registry": "fineweb", "num_shards": 4},
+    "web_propre": {"registry": "fineweb", "num_shards": 5, "filter": "filters:web_propre",
+                   "notes": "language_score >= 0.9 et >= 200 tokens, voir analysis/explore_fineweb.py"},
+    "finemath": {"registry": "finemath", "num_shards": 16},
+    "codeparrot": {"registry": "codeparrot", "num_shards": 10}
+  },
+  "sft": {
+    "gsm8k": {"registry": "gsm8k"},
+    "mbpp": {"registry": "mbpp"},
+    "tinygsm": {"registry": "tinygsm", "max_docs": 21000},
+    "smoltalk": {"registry": "smoltalk", "max_docs": 46000}
+  }
+}

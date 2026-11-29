@@ -1,0 +1,8 @@
+{
+  "comment": "NewBaseline pretraining mixture: 50/30/20 like the course example, with filtered FineWeb (web_propre) instead of fineweb. Simulated as M3 in analysis/packing_simulation_levier.json.",
+  "sources": {
+    "web_propre": 0.5,
+    "finemath": 0.3,
+    "codeparrot": 0.2
+  }
+}
