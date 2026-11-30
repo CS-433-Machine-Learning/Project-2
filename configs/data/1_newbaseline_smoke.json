@@ -1,0 +1,14 @@
+{
+  "comment": "Tiny data for the smoke test of NewBaseline (runs/1_newbaseline_smoke_cpu.sh): the sources and filters of 1_newbaseline.json, but 1 shard each and few documents. Same names, so configs/mixtures/1_newbaseline.json works as is.",
+  "pretrain": {
+    "web_propre": {"registry": "fineweb", "num_shards": 1, "max_docs": 50000, "filter": "filters:web_propre"},
+    "finemath": {"registry": "finemath", "num_shards": 1, "max_docs": 50000},
+    "codeparrot": {"registry": "codeparrot", "num_shards": 1, "max_docs": 20000}
+  },
+  "sft": {
+    "gsm8k": {"registry": "gsm8k"},
+    "mbpp": {"registry": "mbpp"},
+    "tinygsm": {"registry": "tinygsm", "max_docs": 5000},
+    "smoltalk": {"registry": "smoltalk", "max_docs": 5000}
+  }
+}
