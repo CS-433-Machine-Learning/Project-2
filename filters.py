@@ -19,8 +19,12 @@ def gsm8kfilter(document, record):
     '''
     
     #Remove examples with computation size exceeding the threshold
+    #A computation step is one calculator call: a part of type 'python' in the answer
+    #(record['messages'] always has 2 entries, the steps are inside the answer's content)
     max_computation_steps = 3
-    if (len(record['messages']) > 2 + 3 * max_computation_steps):
+    answer_parts = record['messages'][1]['content']
+    computation_steps = sum(1 for part in answer_parts if part['type'] == 'python')
+    if (computation_steps > max_computation_steps):
         return 0
     
     #Remove questions with extensively long prompts:
