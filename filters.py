@@ -78,7 +78,7 @@ def tinygsmfilter(document, record):
     return 1
 
 def web_propre(document, record):
-    """Garde les pages FineWeb sûres d'être en anglais et pas trop courtes (voir analysis/explore_fineweb.py)."""
+    """Keeps FineWeb pages that are confidently English and not too short (see analysis/explore_fineweb.py)."""
     return record["language_score"] >= 0.9 and record["token_count"] >= 200
 
 

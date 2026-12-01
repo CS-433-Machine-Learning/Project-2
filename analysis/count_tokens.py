@@ -1,10 +1,10 @@
-"""Compte les tokens des sources de pré-entraînement (étape 4).
+"""Counts the tokens of the pretraining sources (step 4).
 
-Pour fineweb, finemath et codeparrot construits avec configs/data/explore.json : nombre de tokens
-(notre tokenizer, partie train, BOS compris), longueur des documents, et part des tokens qui peut
-au mieux tenir dans les lignes de 1024 tokens du dataloader.
+For fineweb, finemath and codeparrot built with configs/data/explore.json: number of tokens
+(our tokenizer, train split, BOS included), document lengths, and the share of tokens that can
+at best fit in the dataloader's rows of 1024 tokens.
 
-Lancer depuis la racine du repo : python -m analysis.count_tokens  (~7 min)
+Run from the repo root: python -m analysis.count_tokens  (~7 min)
 """
 import glob
 import json
@@ -15,8 +15,8 @@ import pyarrow.parquet as pq
 from nanochat.common import get_base_dir
 from nanochat.tokenizer import get_tokenizer
 
-SOURCES = {"fineweb": 4, "finemath": 1, "codeparrot": 1}  # nombre de fichiers construits
-LIGNE = 1025  # une ligne du dataloader : 1024 tokens + 1
+SOURCES = {"fineweb": 4, "finemath": 1, "codeparrot": 1}  # number of built files
+LIGNE = 1025  # one dataloader row: 1024 tokens + 1
 
 base_dir = get_base_dir()
 tokenizer = get_tokenizer()
@@ -24,7 +24,7 @@ bos = tokenizer.get_bos_token_id()
 
 
 def longueurs_docs(source):
-    """Longueur en tokens de chaque document du train, BOS compris (comme dans le dataloader)."""
+    """Length in tokens of every train document, BOS included (as in the dataloader)."""
     longueurs = []
     for fichier in sorted(glob.glob(f"{base_dir}/data/{source}/train/*.parquet")):
         for batch in pq.ParquetFile(fichier).iter_batches(batch_size=1000, columns=["text"]):
@@ -37,7 +37,7 @@ resultats = {}
 for source, n_fichiers in SOURCES.items():
     l = longueurs_docs(source)
     total = int(l.sum())
-    longs = l > LIGNE  # ne tiennent jamais entiers dans une ligne
+    longs = l > LIGNE  # never fit whole in a row
     with open(f"{base_dir}/data/{source}/manifest.json") as f:
         caracteres = json.load(f)["train_chars"]
 
@@ -52,15 +52,15 @@ for source, n_fichiers in SOURCES.items():
         "longueur_max": int(l.max()),
         "part_docs_trop_longs": float(longs.mean()),
         "part_tokens_dans_docs_trop_longs": float(l[longs].sum() / total),
-        # au mieux on garde une ligne par doc trop long (son début), le reste est jeté
+        # at best one row per too-long doc is kept (its beginning), the rest is dropped
         "plafond_tokens_utilisables": float(np.minimum(l, LIGNE).sum() / total),
-        "caracteres_par_token": caracteres / (total - len(l)),  # sans compter les BOS
+        "caracteres_par_token": caracteres / (total - len(l)),  # BOS not counted
     }
     r = resultats[source]
     print(f"{source}: {r['documents']:,} docs, {total / 1e6:,.0f} M tokens, médiane {r['longueur_mediane']:.0f}, "
           f"trop longs {r['part_docs_trop_longs']:.0%}, plafond {r['plafond_tokens_utilisables']:.0%}")
 
-# FineWeb : notre tokenizer vs la colonne token_count (comptée avec GPT-2), sur un bloc sur 20 du premier fichier brut
+# FineWeb: our tokenizer vs the token_count column (counted with GPT-2), on 1 row group in 20 of the first raw file
 brut = pq.ParquetFile(f"{base_dir}/raw/HuggingFaceFW--fineweb/sample-10BT/train/00000.parquet")
 nous, gpt2 = 0, 0
 for i in range(0, brut.num_row_groups, 20):

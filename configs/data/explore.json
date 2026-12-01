@@ -1,5 +1,5 @@
 {
-  "comment": "Exploration locale : FineWeb tel quel (le tokenizer en dépend), plus 1 shard entier de FineMath et de CodeParrot pour compter leurs tokens.",
+  "comment": "Local exploration only: FineWeb as is (the tokenizer depends on it), plus 1 full shard of FineMath and of CodeParrot to count their tokens.",
   "pretrain": {
     "fineweb": {"registry": "fineweb", "num_shards": 4},
     "finemath": {"registry": "finemath", "num_shards": 1},
