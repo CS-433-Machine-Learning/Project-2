@@ -1,19 +1,17 @@
 #!/bin/bash
 # =============================================================================
-# CS-433 compute-limited LLM project: the BASELINE, and an example of an EXPERIMENT RUNNER.
+# CS-433 compute-limited LLM project: CUSTOM, NewBaseline with our filtered SFT data.
 #
-#   tokenizer (FineWeb)  ->  pretrain d12 on FineWeb (~1.0e18 FLOPs)
-#   ->  SFT on GSM8K + MBPP + TinyGSM + a bit of SmolTalk  ->  greedy decoding
+#   tokenizer (FineWeb)  ->  pretrain d12 on our mixture: filtered FineWeb + FineMath + CodeParrot (50/30/20)
+#   ->  SFT on our filtered GSM8K + MBPP + TinyGSM + Python questions from SmolTalk  ->  greedy decoding
 #
-# Total: 35% of the 3e18 FLOP budget. Measured on 1xA100-80GB: pretraining 99 min, SFT 3 min,
-# evaluation 1 min (the official greedy decoding). Validation score: 8.87 (runs differ by a few points).
+# Pretraining is the same as in runs/1_newbaseline.sh, only the SFT data differs. To compare the two SFTs
+# on the same base model, reuse the NewBaseline checkpoint instead of pretraining again (last example below).
 #
-# Your submission needs a runner like this one: cp runs/custom.sh runs/experiment.sh, then change the data config,
-# mixtures and training stages to your recipe. It must rebuild your model from scratch, end to end, without manual steps.
-#
-#   bash runs/custom.sh                       # 1 GPU
-#   NPROC=4 bash runs/custom.sh               # 4 GPUs on one node
-#   WANDB_RUN=custom bash runs/custom.sh    # with wandb logging (run `wandb login` first)
+#   bash runs/2_custom.sh                       # 1 GPU
+#   NPROC=4 bash runs/2_custom.sh               # 4 GPUs on one node
+#   WANDB_RUN=custom bash runs/2_custom.sh      # with wandb logging (run `wandb login` first)
+#   SKIP_PRETRAIN=1 TAG=d12_newbaseline SFT_TAG=d12_custom bash runs/2_custom.sh   # only SFT, on the NewBaseline model
 # =============================================================================
 set -e
 export OMP_NUM_THREADS=1
@@ -22,7 +20,7 @@ NPROC="${NPROC:-1}"
 WANDB_RUN="${WANDB_RUN:-dummy}"
 TAG="${TAG:-d12_custom}"            # tag of the base checkpoint
 SFT_TAG="${SFT_TAG:-$TAG}"             # tag of the SFT checkpoint
-SKIP_PRETRAIN="${SKIP_PRETRAIN:-}"     # set to 1 to reuse an existing base checkpoint $TAG (data, tokenizer, pretraining skipped)
+SKIP_PRETRAIN="${SKIP_PRETRAIN:-}"     # set to 1 to reuse an existing base checkpoint $TAG (tokenizer and pretraining skipped, only the SFT data is built)
 mkdir -p "$NANOCHAT_BASE_DIR"
 
 # Python environment (uv)
@@ -35,10 +33,10 @@ if [ "$NPROC" -gt 1 ]; then LAUNCH="torchrun --standalone --nproc_per_node=$NPRO
 
 if [ -z "$SKIP_PRETRAIN" ]; then
 # -----------------------------------------------------------------------------
-# Data, built with the standard pipeline (dedup + decontamination + manifests), see configs/data/baseline.json:
-# pretraining: FineWeb web text. d12 at a 12:1 data:param ratio trains on ~1.3B tokens; the packing crops ~35% of
-# tokens, so we need ~2B tokens of documents ~ 4 shards (~0.7B tokens and ~2GB each).
-# SFT: GSM8K-train, MBPP (non-test splits), 21K TinyGSM problems, 46K SmolTalk conversations.
+# Data, built with the standard pipeline (dedup + decontamination + manifests), see configs/data/2_custom.json:
+# pretraining: the same sources as runs/1_newbaseline.sh.
+# SFT: our filtered sources (filters.py). They have their own names (e.g. gsm8k_filtered), so they do not
+# overwrite the baseline's SFT data when both runs share $NANOCHAT_BASE_DIR.
 python -m scripts.prepare_data --config configs/data/2_custom.json
 
 # Tokenizer: the fixed one (BPE, 32K vocab, ~2B characters of fineweb), the same for every team (CPU, free)
@@ -53,14 +51,19 @@ $LAUNCH scripts.base_train $SEP \
     --device-batch-size=32 \
     --model-tag=$TAG --run=$WANDB_RUN
 
+else
+# Reusing the base checkpoint $TAG: build only the SFT data of this config
+python -m scripts.prepare_data --config configs/data/2_custom.json \
+    --only gsm8k_filtered,mbpp_filtered,tinygsm_filtered,metamathqa,smoltalk_code
+
 fi
 
 # -----------------------------------------------------------------------------
-# SFT: math (GSM8K train, with calculator tool calls), code (MBPP train, ~20K TinyGSM Python solutions),
-# and a bit of general chat
+# SFT: math (filtered GSM8K train, with calculator tool calls), code (filtered MBPP train and TinyGSM
+# Python solutions), and Python questions from SmolTalk
 $LAUNCH scripts.chat_sft $SEP \
     --model-tag=$TAG --output-tag=$SFT_TAG \
-    --mixture="gsm8k:4,mbpp:8,tinygsm:1,smoltalk:1" \
+    --mixture="gsm8k_filtered:4,mbpp_filtered:8,tinygsm_filtered:1,smoltalk_code:1" \
     --device-batch-size=32 \
     --val-every=0 --save-every=25 \
     --run=$WANDB_RUN
@@ -70,4 +73,4 @@ $LAUNCH scripts.chat_sft $SEP \
 $LAUNCH scripts.evaluate $SEP --model sft:$SFT_TAG --output results/${SFT_TAG}.json
 
 # Package it like a submission (then fill in submission/data_card.json)
-python -m scripts.make_submission --model sft:$SFT_TAG --runner runs/2_custom.sh --out submission_baseline
+python -m scripts.make_submission --model sft:$SFT_TAG --runner runs/2_custom.sh --out submission_custom

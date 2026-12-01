@@ -1,6 +1,6 @@
 #!/bin/bash
-# Construit les sources de pré-entraînement de configs/data/newbaseline.json sur Jed (CPU), dans le dossier d'équipe.
-# (custom.json déclare les mêmes sources de pré-entraînement : elles servent aux deux configs.)
+# Construit les sources de pré-entraînement de configs/data/1_newbaseline.json sur Jed (CPU), dans le dossier d'équipe.
+# (2_custom.json déclare les mêmes sources de pré-entraînement : elles servent aux deux configs.)
 #   sbatch runs/build_pretrain_data.sh
 # Suivre le job : squeue -u $USER, puis tail -f build-pretrain_<numéro du job>.out
 #SBATCH --job-name=build-pretrain
@@ -22,6 +22,6 @@ source .venv/bin/activate
 
 echo "début : $(date) sur $(hostname), $SLURM_CPUS_PER_TASK cœurs, données dans $NANOCHAT_BASE_DIR"
 # fineweb en premier : le tokenizer en a besoin
-python -m scripts.prepare_data --config configs/data/newbaseline.json --only fineweb,web_propre,finemath,codeparrot \
+python -m scripts.prepare_data --config configs/data/1_newbaseline.json --only fineweb,web_propre,finemath,codeparrot \
     --num-workers "$SLURM_CPUS_PER_TASK"
 echo "fin : $(date)"
