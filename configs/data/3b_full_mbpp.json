@@ -1,0 +1,17 @@
+{
+  "comment": "Additionally filtered SFT data",
+  "pretrain": {
+    "fineweb": {"registry": "fineweb", "num_shards": 4},
+    "web_propre": {"registry": "fineweb", "num_shards": 5, "filter": "filters:web_propre",
+                   "notes": "language_score >= 0.9 et >= 200 tokens, voir analysis/explore_fineweb.py"},
+    "finemath": {"registry": "finemath", "num_shards": 16},
+    "codeparrot": {"registry": "codeparrot", "num_shards": 10}
+  },
+  "sft": {
+    "gsm8k_filtered": {"registry": "gsm8k", "filter": "filters:gsm8kfilter"},
+    "mbpp": {"registry": "mbpp"},
+    "tinygsm_filtered": {"registry": "tinygsm", "max_docs": 200000, "filter": "filters:tinygsmfilter"},
+    "metamathqa": {"registry": "metamathqa", "filter": "filters:metamath_plain"},
+    "smoltalk_code": {"registry": "smoltalk", "max_docs": 23000, "filter": "filters:smoltalk_code"}
+  }
+}
