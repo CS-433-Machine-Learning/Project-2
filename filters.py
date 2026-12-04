@@ -92,6 +92,40 @@ def metamath_plain(document, record):
     return "unknown variable" not in question.lower()
 
 
+seen_metamath_problems = set()
+
+
+def numbers_in(text):
+    # "5 bars at $12 each" -> ["12", "5"]
+    found, current = [], ""
+    for character in text + " ":
+        if character.isdigit():
+            current += character
+        elif current:
+            found.append(current)
+            current = ""
+    return sorted(found)
+
+
+def metamath_dedup(document, record):
+    # MetaMath repeats each GSM8K train problem ~22 times (same question with a new answer, or reworded).
+    # Keep one copy per problem: copies have the same numbers in the question and the same final answer.
+
+    if not metamath_plain(document, record):
+        return False
+    question = record["messages"][0]["content"]
+    answer = record["messages"][1]["content"]
+    if "<<" in answer:  # GSM8K calculator marks left as plain text, the model would copy them without calling the tool
+        return False
+
+    final_answer = answer.split("The answer is:")[-1].strip()
+    problem = (tuple(numbers_in(question)), final_answer)
+    if problem in seen_metamath_problems:
+        return False
+    seen_metamath_problems.add(problem)
+    return True
+
+
 def smoltalk_code(document, record):
     # Keep single questions that ask for a Python function and get Python code back
     
