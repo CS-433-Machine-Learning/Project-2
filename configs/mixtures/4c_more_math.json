@@ -1,0 +1,8 @@
+{
+  "comment": "Run 4c (d8 mixture sweep): more math than 1_newbaseline (50/30/20), taken from web. Hypothesis: more math in pretraining helps arithmetic and gsm8k after the same SFT.",
+  "sources": {
+    "web_propre": 0.4,
+    "finemath": 0.4,
+    "codeparrot": 0.2
+  }
+}

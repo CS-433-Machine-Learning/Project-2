@@ -1,0 +1,8 @@
+{
+  "comment": "Run 4d (d8 mixture sweep): less web than 1_newbaseline (50/30/20), shared between math and code. Hypothesis: general web text matters little for our math and code tests.",
+  "sources": {
+    "web_propre": 0.3,
+    "finemath": 0.35,
+    "codeparrot": 0.35
+  }
+}

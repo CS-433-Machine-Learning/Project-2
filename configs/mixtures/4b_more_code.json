@@ -1,0 +1,8 @@
+{
+  "comment": "Run 4b (d8 mixture sweep): twice the code of 1_newbaseline (50/30/20), taken from web and math. Hypothesis: more Python in pretraining helps python_math and mbpp after the same SFT.",
+  "sources": {
+    "web_propre": 0.4,
+    "finemath": 0.2,
+    "codeparrot": 0.4
+  }
+}
