@@ -1,0 +1,13 @@
+{
+  "note": "The calculation plan for our run of 5a. Note that we are filling budget with pretraining anyway",
+  "models": {
+    "policy": {"depth": 12}
+  },
+  "train": [
+    {"model": "policy", "stage": "pretraining", "fill": 1},
+    {"model": "policy", "stage": "sft", "steps": 360, "batch_size": 512}
+  ],
+  "data": [
+    {"source": "fineweb, perplexity filter (d8 scorer)", "params": 4e7, "tokens": 3e8}
+  ]
+}
