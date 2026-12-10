@@ -64,7 +64,7 @@ fi
 # Python solutions), and Python questions from SmolTalk
 $LAUNCH scripts.chat_sft $SEP \
     --model-tag=$TAG --output-tag=$SFT_TAG \
-    --mixture="gsm8k_filtered:4,mbpp_filtered:8,tinygsm_filtered:1,smoltalk_code:1" \
+    --mixture="gsm8k_filtered:22,mbpp_filtered:44,tinygsm_filtered:6,smoltalk_code:6" \
     --num-iterations=360 \
     --batch-size=512 \
     --device-batch-size=32 \
