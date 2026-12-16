@@ -1,0 +1,129 @@
+{
+  "team": "Timo Fischer, Alexandre Pestel, Herman Kristiansen",
+  "sources": [
+    {
+      "name": "codeparrot",
+      "kind": "pretrain",
+      "spec": {
+        "registry": "codeparrot",
+        "num_shards": 10
+      },
+      "train_docs": 470278,
+      "contaminated_removed": 0,
+      "data_flops": 0.0,
+      "how_used": "Pretraining: 20% of the target token mixture (configs/mixtures/1_newbaseline.json), 7,034 steps (3.69B tokens), read once (no repetition)."
+    },
+    {
+      "name": "finemath",
+      "kind": "pretrain",
+      "spec": {
+        "registry": "finemath",
+        "num_shards": 16
+      },
+      "train_docs": 1672864,
+      "contaminated_removed": 16,
+      "data_flops": 0.0,
+      "how_used": "Pretraining: 30% of the target token mixture (configs/mixtures/1_newbaseline.json), 7,034 steps (3.69B tokens), read once (no repetition)."
+    },
+    {
+      "name": "web_propre",
+      "kind": "pretrain",
+      "spec": {
+        "registry": "fineweb",
+        "num_shards": 5,
+        "filter": "filters:web_propre",
+        "notes": "language_score >= 0.9 et >= 200 tokens, voir analysis/explore_fineweb.py"
+      },
+      "train_docs": 3351265,
+      "contaminated_removed": 0,
+      "data_flops": 0.0,
+      "how_used": "Pretraining: 50% of the target token mixture (configs/mixtures/1_newbaseline.json), 7,034 steps (3.69B tokens), read once (no repetition). FineWeb pages with language_score >= 0.9 and at least 200 tokens."
+    },
+    {
+      "name": "gsm8k",
+      "kind": "rl",
+      "spec": {
+        "registry": "gsm8k"
+      },
+      "train_docs": 7098,
+      "contaminated_removed": 2,
+      "data_flops": 0.0,
+      "how_used": "RL (fixed course stage): the math problems, 1.5e7 math RL tokens; reward 1 if the final number is correct."
+    },
+    {
+      "name": "mbpp",
+      "kind": "rl",
+      "spec": {
+        "registry": "mbpp"
+      },
+      "train_docs": 420,
+      "contaminated_removed": 32,
+      "data_flops": 0.0,
+      "how_used": "RL (fixed course stage): half of the 4.5e7 code RL tokens; reward 1 if the program passes the test shown in the prompt."
+    },
+    {
+      "name": "tinygsm",
+      "kind": "rl",
+      "spec": {
+        "registry": "tinygsm",
+        "max_docs": 50000
+      },
+      "train_docs": 50000,
+      "contaminated_removed": 55,
+      "data_flops": 0.0,
+      "how_used": "RL (fixed course stage): half of the 4.5e7 code RL tokens; reward 1 if solution() returns the value of the reference program."
+    },
+    {
+      "name": "gsm8k_filtered",
+      "kind": "sft",
+      "spec": {
+        "registry": "gsm8k",
+        "filter": "filters:gsm8kfilter"
+      },
+      "train_docs": 1166,
+      "contaminated_removed": 0,
+      "data_flops": 0.0,
+      "how_used": "SFT: questions of at most 150 characters (filters.py: gsm8kfilter). Mixture weight 11 (11 copies in the shuffled pool); the 180 SFT steps read about 23% of the pool, so about 2.5 passes on average."
+    },
+    {
+      "name": "mbpp_filtered",
+      "kind": "sft",
+      "spec": {
+        "registry": "mbpp",
+        "filter": "filters:mbppfilter"
+      },
+      "train_docs": 200,
+      "contaminated_removed": 1,
+      "data_flops": 0.0,
+      "how_used": "SFT: questions of at most 80 characters with at most 7 lines of code (filters.py: mbppfilter). Mixture weight 22, about 5 passes on average."
+    },
+    {
+      "name": "smoltalk_code",
+      "kind": "sft",
+      "spec": {
+        "registry": "smoltalk",
+        "max_docs": 23000,
+        "filter": "filters:smoltalk_code"
+      },
+      "train_docs": 23000,
+      "contaminated_removed": 1,
+      "data_flops": 0.0,
+      "how_used": "SFT: single-turn requests for a Python function answered with Python code (filters.py: smoltalk_code). Mixture weight 12, about 2.8 passes on average."
+    },
+    {
+      "name": "tinygsm_filtered",
+      "kind": "sft",
+      "spec": {
+        "registry": "tinygsm",
+        "max_docs": 200000,
+        "filter": "filters:tinygsmfilter"
+      },
+      "train_docs": 131696,
+      "contaminated_removed": 1,
+      "data_flops": 0.0,
+      "how_used": "SFT: questions of at most 400 characters with at most 5 lines of code, docstring excluded (filters.py: tinygsmfilter). Mixture weight 12, about 2.8 passes on average; about 84% of the SFT conversations."
+    }
+  ],
+  "notes": "Selection uses only heuristic filters written as code (filters.py), no model scoring, so C_data = 0. Pretraining: FineWeb filtered to confident English pages of at least 200 tokens (web_propre), FineMath and CodeParrot, target token mix 50/30/20, each read once. Our dataloader (nanochat/dataloader.py) keeps the tail of documents cropped at 1,024 tokens instead of discarding it, which raises the share of code actually trained on (simulated: 7% with the original loader, 14% with ours, for a 20% target; analysis/packing_simulation*.json). The tokenizer is the fixed course tokenizer, trained on the standard fineweb source (4 shards). SFT keeps short problems similar to the evaluation tasks; repetition is set by the mixture weights (gsm8k_filtered:11, mbpp_filtered:22, tinygsm_filtered:12, smoltalk_code:12, 180 steps). RL uses the fixed course problems and rewards (1.5e7 math and 4.5e7 code tokens). Every source went through the course pipeline (exact deduplication, n-gram decontamination against the evaluation suite; see contaminated_removed). No synthetic data, no closed models, and the validation suite was only used for evaluation and model selection.",
+  "data_flops": 0.0
+}
