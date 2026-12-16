@@ -1,0 +1,79 @@
+{
+  "model_config": {
+    "sequence_len": 1024,
+    "vocab_size": 32768,
+    "n_layer": 12,
+    "n_head": 6,
+    "n_kv_head": 6,
+    "n_embd": 768,
+    "window_pattern": "L"
+  },
+  "compute_ledger": {
+    "stages": [
+      {
+        "uid": "0188ed40909540dd85a9a6212ba43918",
+        "stage": "base_train",
+        "flops": 2.8538430973626286e+18,
+        "finished_at": "2026-12-11T10:42:38+00:00",
+        "run": "dummy",
+        "model_tag": "d12_scaled_up",
+        "step": 7034,
+        "tokens": 3687841792,
+        "mixture": {
+          "web_propre": 0.5,
+          "finemath": 0.3,
+          "codeparrot": 0.2
+        },
+        "init_from": null,
+        "data": {
+          "pretrain": {
+            "web_propre": "35c6a7adc47ac91e44da4ac63e062812c5f4cd350ad2e85cf2c18f373b17e3bd",
+            "finemath": "33af072ebb03b9c3e047a647a7ce33697c4244a380187a84d9aa012271870bf7",
+            "codeparrot": "e67c4bd81119e01576468f54c20847cb4e98ffe19672b1924d3a625809b7f2ec"
+          }
+        }
+      },
+      {
+        "uid": "39a8437165994861880b17e401392958",
+        "stage": "sft",
+        "flops": 7.302982051823616e+16,
+        "finished_at": "2026-12-12T06:08:36+00:00",
+        "run": "dummy",
+        "model_tag": "d12_semi_light_sft",
+        "step": 180,
+        "tokens": 94371840,
+        "mixture": "gsm8k_filtered:11,mbpp_filtered:22,tinygsm_filtered:12,smoltalk_code:12",
+        "parent": "base:d12_scaled_up:None",
+        "data": {
+          "sft": {
+            "gsm8k_filtered": "a77ce5fb7ee9e73baf313483a8b9e65f3cb085545bbfe1b34e35a563f7293cba",
+            "mbpp_filtered": "b776aee624a4e14b75fa33dfbb5acb9af383d0cb7400dc05010201294c18f3c2",
+            "tinygsm_filtered": "027703f8d1bb354f8bc1eab5591defb82701515b5e6c4e7130dcb8d7dc4426b6",
+            "smoltalk_code": "e879a0abe43ee970c47f5c77596642768d79a4d5bc83d06175ada32e7e0da1f5"
+          }
+        }
+      },
+      {
+        "uid": "47dbf09136bc4523aa1fbcea9467f67b",
+        "stage": "rl",
+        "flops": 7.665915075783355e+16,
+        "finished_at": "2026-12-13T14:02:52+00:00",
+        "run": "dummy",
+        "model_tag": "d12_semi_light_sft_rl",
+        "step": 1489,
+        "rollout_flops": 1.3303542859707216e+16,
+        "math_tokens": 15019343.0,
+        "code_tokens": 45033341.0,
+        "data": {
+          "rl": {
+            "gsm8k": "e03f6abf66c5ba950e6c2640156436f1f55d9b1f4acce45d08c777a286b96760",
+            "tinygsm": "063b14ebd41271d7864b6ee92792b0f76bc4bb74729040fb49559e7cb0309eac",
+            "mbpp": "8261ef1acc2f7790fd286425fe61614cc118791fea6c8a88fb424415e6da0f82"
+          }
+        },
+        "parent": "sft:d12_semi_light_sft:None"
+      }
+    ],
+    "train_flops": 3.0035320686386985e+18
+  }
+}

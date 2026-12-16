@@ -1,0 +1,953 @@
+{
+  "sources": [
+    {
+      "name": "codeparrot",
+      "kind": "pretrain",
+      "pipeline_version": "1.1",
+      "spec": {
+        "registry": "codeparrot",
+        "num_shards": 10
+      },
+      "inputs": [
+        {
+          "url": "https://huggingface.co/api/datasets/codeparrot/codeparrot-clean/parquet/default/train/0.parquet",
+          "sha256": null
+        },
+        {
+          "url": "https://huggingface.co/api/datasets/codeparrot/codeparrot-clean/parquet/default/train/1.parquet",
+          "sha256": null
+        },
+        {
+          "url": "https://huggingface.co/api/datasets/codeparrot/codeparrot-clean/parquet/default/train/2.parquet",
+          "sha256": null
+        },
+        {
+          "url": "https://huggingface.co/api/datasets/codeparrot/codeparrot-clean/parquet/default/train/3.parquet",
+          "sha256": null
+        },
+        {
+          "url": "https://huggingface.co/api/datasets/codeparrot/codeparrot-clean/parquet/default/train/4.parquet",
+          "sha256": null
+        },
+        {
+          "url": "https://huggingface.co/api/datasets/codeparrot/codeparrot-clean/parquet/default/train/5.parquet",
+          "sha256": null
+        },
+        {
+          "url": "https://huggingface.co/api/datasets/codeparrot/codeparrot-clean/parquet/default/train/6.parquet",
+          "sha256": null
+        },
+        {
+          "url": "https://huggingface.co/api/datasets/codeparrot/codeparrot-clean/parquet/default/train/7.parquet",
+          "sha256": null
+        },
+        {
+          "url": "https://huggingface.co/api/datasets/codeparrot/codeparrot-clean/parquet/default/train/8.parquet",
+          "sha256": null
+        },
+        {
+          "url": "https://huggingface.co/api/datasets/codeparrot/codeparrot-clean/parquet/default/train/9.parquet",
+          "sha256": null
+        }
+      ],
+      "counts": {
+        "raw": 477028,
+        "empty": 0,
+        "filtered": 0,
+        "duplicates": 4750,
+        "contaminated": 0,
+        "train": 470278,
+        "val": 2000
+      },
+      "train_chars": 4877327707,
+      "decontamination": {
+        "suites": [
+          {
+            "file": "code_val.jsonl",
+            "dir": "val",
+            "sha256": "2d8b9a099ac3cee47d71c8ca27f4958eeafb34da17b54eccdc84289b9f9909e1"
+          },
+          {
+            "file": "math_val.jsonl",
+            "dir": "val",
+            "sha256": "51f486f5817e0890d6d12718afe7f50489f28c8626777a0e3c5add9c2c014a32"
+          }
+        ],
+        "ngram": 13,
+        "ngram_short": 8,
+        "removed": 0,
+        "examples": []
+      },
+      "data_flops": 0.0,
+      "outputs": [
+        {
+          "file": "train/part_00000.parquet",
+          "bytes": 735949298,
+          "content_sha256": "8f4374d3982133dd363a050d3800cba4fff36e02035efb0bc0d46bb675674d5b"
+        },
+        {
+          "file": "train/part_00001.parquet",
+          "bytes": 734260087,
+          "content_sha256": "539f9822a3468d09b8740f364f037147f8fe0470bd462e8242238caaaa2797d2"
+        },
+        {
+          "file": "train/part_00002.parquet",
+          "bytes": 260687874,
+          "content_sha256": "a2572a6d0a5c95808c3f0c0f12cca7707202040a17f56de92e5fe42cecfa4242"
+        },
+        {
+          "file": "val/part_00000.parquet",
+          "bytes": 6979851,
+          "content_sha256": "bbe709a05eedadf822e0ced7c6eb5536003fc0bc0f47462cdaf5c635feafe22b"
+        }
+      ],
+      "fingerprint": "e67c4bd81119e01576468f54c20847cb4e98ffe19672b1924d3a625809b7f2ec",
+      "built_at": "2026-11-27T12:54:22+00:00"
+    },
+    {
+      "name": "finemath",
+      "kind": "pretrain",
+      "pipeline_version": "1.1",
+      "spec": {
+        "registry": "finemath",
+        "num_shards": 16
+      },
+      "inputs": [
+        {
+          "url": "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/0.parquet",
+          "sha256": null
+        },
+        {
+          "url": "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/1.parquet",
+          "sha256": null
+        },
+        {
+          "url": "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/2.parquet",
+          "sha256": null
+        },
+        {
+          "url": "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/3.parquet",
+          "sha256": null
+        },
+        {
+          "url": "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/4.parquet",
+          "sha256": null
+        },
+        {
+          "url": "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/5.parquet",
+          "sha256": null
+        },
+        {
+          "url": "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/6.parquet",
+          "sha256": null
+        },
+        {
+          "url": "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/7.parquet",
+          "sha256": null
+        },
+        {
+          "url": "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/8.parquet",
+          "sha256": null
+        },
+        {
+          "url": "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/9.parquet",
+          "sha256": null
+        },
+        {
+          "url": "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/10.parquet",
+          "sha256": null
+        },
+        {
+          "url": "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/11.parquet",
+          "sha256": null
+        },
+        {
+          "url": "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/12.parquet",
+          "sha256": null
+        },
+        {
+          "url": "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/13.parquet",
+          "sha256": null
+        },
+        {
+          "url": "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/14.parquet",
+          "sha256": null
+        },
+        {
+          "url": "https://huggingface.co/api/datasets/HuggingFaceTB/finemath/parquet/finemath-4plus/train/15.parquet",
+          "sha256": null
+        }
+      ],
+      "counts": {
+        "raw": 1674880,
+        "empty": 0,
+        "filtered": 0,
+        "duplicates": 0,
+        "contaminated": 16,
+        "train": 1672864,
+        "val": 2000
+      },
+      "train_chars": 8396169390,
+      "decontamination": {
+        "suites": [
+          {
+            "file": "code_val.jsonl",
+            "dir": "val",
+            "sha256": "2d8b9a099ac3cee47d71c8ca27f4958eeafb34da17b54eccdc84289b9f9909e1"
+          },
+          {
+            "file": "math_val.jsonl",
+            "dir": "val",
+            "sha256": "51f486f5817e0890d6d12718afe7f50489f28c8626777a0e3c5add9c2c014a32"
+          }
+        ],
+        "ngram": 13,
+        "ngram_short": 8,
+        "removed": 16,
+        "examples": [
+          {
+            "eval_items": [
+              "arithmetic/1dc-1483"
+            ],
+            "text": "# Visual to text codingLesson 2: Calculator\n\nYears 5-6; 7-8\n\n### Cross-curricular approach...\n\nThis lesson can be used by Mathematics teachers keen to include programming and logical thinking as part "
+          },
+          {
+            "eval_items": [
+              "python_math/5iSfH79XU0fJS5xK"
+            ],
+            "text": "Door #1\nDoor #2\nDoor #3\nDoor #4\nDoor #5\n100\n\nKeith grew 33 pumpkins. Sandy grew 43 pumpkins. How many cantaloupes do they have combined?\n\nWhat is 76 pumpkins.\n\n100\nThere were 135 pencils in the cup at"
+          },
+          {
+            "eval_items": [
+              "arithmetic/1dc-86"
+            ],
+            "text": "# Adding, subtracting, multiplying, and dividing fractions\n\n## Presentation on theme: \"Adding, subtracting, multiplying, and dividing fractions\"\u2014 Presentation transcript:\n\nAdding, subtracting, multipl"
+          },
+          {
+            "eval_items": [
+              "arithmetic/1dc-86"
+            ],
+            "text": "100\n\nHow can you write nineteen and eighty-two hundredths\n\n19.82\n\n100\n\nWhich number is in the tenths place value?\n\n2.482\n\n4\n\n100\n\nThe place value position of the 5 in 125,487\n\nThousands place\n\n100\n\nTr"
+          },
+          {
+            "eval_items": [
+              "gsm8k_easy/1091"
+            ],
+            "text": "# Go Math Grade 4 Answer Key Chapter 1 Place Value, Addition, and Subtraction to One Million\n\n### Go Math Grade 4 Answer Key Chapter 1 Place Value, Addition, and Subtraction to One Million\n\nChapter 1 "
+          },
+          {
+            "eval_items": [
+              "arithmetic/1dc-549"
+            ],
+            "text": "What is 4 7 9 2\n\nOne solution was found :\n\nx = 1/2 = 0.500\n\nRearrange:\n\nRearrange the equation by subtracting what is to the right of the equal sign from both sides of the equation :\n\n2/3*x+4/9-(7/9)="
+          },
+          {
+            "eval_items": [
+              "arithmetic/2da-743"
+            ],
+            "text": "0\n\n# What is the most accurate estimation of 38 plus 23?\n\nUpdated: 9/27/2023\n\nWiki User\n\n6y ago\n\nEstimate: 40+20 = 60\n\nActual: 38+23 = 61\n\nWiki User\n\n6y ago\n\nEarn +20 pts\nQ: What is the most accurate "
+          },
+          {
+            "eval_items": [
+              "mbpp_easy/62"
+            ],
+            "text": "GeeksforGeeks App\nOpen App\nBrowser\nContinue\n\nPython program to find smallest number in a list\n\nWe are given a list of numbers and our task is to write a Python program to find the smallest number in g"
+          },
+          {
+            "eval_items": [
+              "mbpp_easy/49"
+            ],
+            "text": "\ufeff Python: Extract every first or specified element from a given two-dimensional list - w3resource\n\n# Python: Extract every first or specified element from a given two-dimensional list\n\n## Python List:"
+          },
+          {
+            "eval_items": [
+              "mbpp_easy/62"
+            ],
+            "text": "# Write a program to get 100 integers from standard input and print the minimum number python\n\nLast update on August 19 2022 21:50:49 (UTC/GMT +8 hours)\n\n## Python Basic: Exercise-148 with Solution\n\nW"
+          },
+          {
+            "eval_items": [
+              "arithmetic/1dc-523"
+            ],
+            "text": "KS1 Maths Quiz - Year 2 Calculation - Addition (Questions)\n\nThis quiz addresses the requirements of the National Curriculum KS1 Maths and Numeracy for children aged 6 and 7 in year 2. Specifically thi"
+          },
+          {
+            "eval_items": [
+              "arithmetic/1dc-1483"
+            ],
+            "text": "# Group\n\nGroup of kids wanted to ride. When the children were divided into groups of 3 children 1 remain. When divided into groups of 4 children 1 remain. When divided into groups of 6 children 1 miss"
+          },
+          {
+            "eval_items": [
+              "arithmetic/1dc-807"
+            ],
+            "text": "Subtracting Fractions\nMultiplying Fractions\nCelebrities\nDividing Fractions\nMixed Numbers\n100\n\nWhen adding fractions, they must have the same ______.\n\nWhat is denominator?\n\n100\n\nWhen subtracting fracti"
+          },
+          {
+            "eval_items": [
+              "gsm8k_easy/1091"
+            ],
+            "text": "Go Math Grade 4 Answer Key Homework Practice FL Chapter 1 Place Value, Addition, and Subtraction to One Million\n\nHere, we have designed a new path for students to solve each and every chapter question"
+          },
+          {
+            "eval_items": [
+              "arithmetic/1dc-1483"
+            ],
+            "text": "Equivalent Fractions\nSimplify the Fraction\nCompare using equal, greater than, or less than.\nOrdering Fractions\nFractions Word Problems\nMixed Number\nAdd and subtract with like denominators\n100\n\nWrite t"
+          },
+          {
+            "eval_items": [
+              "arithmetic/1dc-512"
+            ],
+            "text": "\ufeff Classroom Jeopardy!\u00ae\n GAME NAME: BITS AND PIECES III- DECIMALS SINGLE JEOPARDY!\u00ae\n\nCATEGORY 1\n\nCATEGORY 2\n\nCATEGORY 3\n\nCATEGORY 4\n\nCATEGORY 5\n\nCATEGORY 6\n\n FULL SIZECATEGORY ABBREVIATEDCATEGORY Expla"
+          }
+        ]
+      },
+      "data_flops": 0.0,
+      "outputs": [
+        {
+          "file": "train/part_00000.parquet",
+          "bytes": 518507496,
+          "content_sha256": "be1d38c2bc55df48960eebd7ea57f121d96b6f27b5bed571f9859d4d5ae94536"
+        },
+        {
+          "file": "train/part_00001.parquet",
+          "bytes": 516241133,
+          "content_sha256": "4337e63e0bd50fb73d03ef857a73c384d9b80e48234505a43193f87685533e47"
+        },
+        {
+          "file": "train/part_00002.parquet",
+          "bytes": 512224424,
+          "content_sha256": "4f69ac1e1ea63cce99ec9f386b2ec860523a42ee7ab6588dbf46c84952a76250"
+        },
+        {
+          "file": "train/part_00003.parquet",
+          "bytes": 515804094,
+          "content_sha256": "0d14c7a460a77d2714f3b7530345d937810f9b2a34770e35a05a7238f68984c0"
+        },
+        {
+          "file": "train/part_00004.parquet",
+          "bytes": 519730044,
+          "content_sha256": "1561808297785f41b4a64d0725a375222e7e291992906b24972f8aaf2976dbb4"
+        },
+        {
+          "file": "train/part_00005.parquet",
+          "bytes": 516806666,
+          "content_sha256": "fa9ed2f48ddd4a72d48916fd20907b45869419eb2d229bf46b6d06eda2babc8b"
+        },
+        {
+          "file": "train/part_00006.parquet",
+          "bytes": 517419002,
+          "content_sha256": "e4daee546badc506bb09f8ea23d98a424b070268edcd07f732ac6519b05312d8"
+        },
+        {
+          "file": "train/part_00007.parquet",
+          "bytes": 515384182,
+          "content_sha256": "585abe054d06285ae9df46d8eba0a6aec2423de42c32ef85e890940915294f78"
+        },
+        {
+          "file": "train/part_00008.parquet",
+          "bytes": 187380280,
+          "content_sha256": "b4ff39111c140158829d4599577235c9edab8f15d2f7bf39f869c2b972be9115"
+        },
+        {
+          "file": "val/part_00000.parquet",
+          "bytes": 4936127,
+          "content_sha256": "cf6f19171e26b5d408290ccbeff6fd50433e8300872288471ce430fa20558d4d"
+        }
+      ],
+      "fingerprint": "33af072ebb03b9c3e047a647a7ce33697c4244a380187a84d9aa012271870bf7",
+      "built_at": "2026-11-27T12:48:14+00:00"
+    },
+    {
+      "name": "web_propre",
+      "kind": "pretrain",
+      "pipeline_version": "1.1",
+      "spec": {
+        "registry": "fineweb",
+        "num_shards": 5,
+        "filter": "filters:web_propre",
+        "notes": "language_score >= 0.9 et >= 200 tokens, voir analysis/explore_fineweb.py"
+      },
+      "inputs": [
+        {
+          "url": "https://huggingface.co/api/datasets/HuggingFaceFW/fineweb/parquet/sample-10BT/train/0.parquet",
+          "sha256": null
+        },
+        {
+          "url": "https://huggingface.co/api/datasets/HuggingFaceFW/fineweb/parquet/sample-10BT/train/1.parquet",
+          "sha256": null
+        },
+        {
+          "url": "https://huggingface.co/api/datasets/HuggingFaceFW/fineweb/parquet/sample-10BT/train/2.parquet",
+          "sha256": null
+        },
+        {
+          "url": "https://huggingface.co/api/datasets/HuggingFaceFW/fineweb/parquet/sample-10BT/train/3.parquet",
+          "sha256": null
+        },
+        {
+          "url": "https://huggingface.co/api/datasets/HuggingFaceFW/fineweb/parquet/sample-10BT/train/4.parquet",
+          "sha256": null
+        }
+      ],
+      "counts": {
+        "raw": 5229046,
+        "empty": 0,
+        "filtered": 1871385,
+        "duplicates": 4396,
+        "contaminated": 0,
+        "train": 3351265,
+        "val": 2000
+      },
+      "train_chars": 13411053385,
+      "decontamination": {
+        "suites": [
+          {
+            "file": "code_val.jsonl",
+            "dir": "val",
+            "sha256": "2d8b9a099ac3cee47d71c8ca27f4958eeafb34da17b54eccdc84289b9f9909e1"
+          },
+          {
+            "file": "math_val.jsonl",
+            "dir": "val",
+            "sha256": "51f486f5817e0890d6d12718afe7f50489f28c8626777a0e3c5add9c2c014a32"
+          }
+        ],
+        "ngram": 13,
+        "ngram_short": 8,
+        "removed": 0,
+        "examples": []
+      },
+      "data_flops": 0.0,
+      "outputs": [
+        {
+          "file": "train/part_00000.parquet",
+          "bytes": 491326441,
+          "content_sha256": "b1c1961873cb67c7cbeb10e7a3e0d2cb49717114b013df9cb1d685208bfc4bb6"
+        },
+        {
+          "file": "train/part_00001.parquet",
+          "bytes": 493810452,
+          "content_sha256": "6f6b4313972a18364d8f472e64ee5d24498ebb5c1a97bac9bbe17f778b30a9a4"
+        },
+        {
+          "file": "train/part_00002.parquet",
+          "bytes": 491890654,
+          "content_sha256": "f6856f20171f218a53729d55afc4eb29817ec6a0c31b11988c89df0ae7db9c78"
+        },
+        {
+          "file": "train/part_00003.parquet",
+          "bytes": 492452353,
+          "content_sha256": "bc1d1ee1dbe65563ce82723cabec9a636fffa52c83b251f2cd818a0cbc15f54c"
+        },
+        {
+          "file": "train/part_00004.parquet",
+          "bytes": 491894496,
+          "content_sha256": "9c27600841cdfc6fb893962020f4312b3f70781d052850e3386168ef8dfe5cd8"
+        },
+        {
+          "file": "train/part_00005.parquet",
+          "bytes": 492311810,
+          "content_sha256": "8fe7a207f94c7cb0d8575d65b72c72501c86f576184b09e1b44be6f1f11c86f0"
+        },
+        {
+          "file": "train/part_00006.parquet",
+          "bytes": 490908311,
+          "content_sha256": "3753d7be43b768d787bb3d127b83cf75510e1c3a34e0361a03891234b874dc55"
+        },
+        {
+          "file": "train/part_00007.parquet",
+          "bytes": 490757485,
+          "content_sha256": "69ccc672e6c36cc0549dc5b8408016a9bdebbed710c789972a67a6795e4207bb"
+        },
+        {
+          "file": "train/part_00008.parquet",
+          "bytes": 493993990,
+          "content_sha256": "41aa063d6f9d8768cf61250fd1dcbd4c3429065ab60d30c5ce76ace1c2a74dda"
+        },
+        {
+          "file": "train/part_00009.parquet",
+          "bytes": 492797535,
+          "content_sha256": "e5be51028d79cd562b5c824840218210729a2543b99172d09771167fe8dc8d51"
+        },
+        {
+          "file": "train/part_00010.parquet",
+          "bytes": 491793255,
+          "content_sha256": "aa68c14bf14827169c7c2d503ae8f816c89eac578ee9a49b10a009c8d9ef1e8e"
+        },
+        {
+          "file": "train/part_00011.parquet",
+          "bytes": 492527017,
+          "content_sha256": "0ff877cc7e8180402aa0e9b1ad66d317fe60c6e1f04c772003636d077b69fe94"
+        },
+        {
+          "file": "train/part_00012.parquet",
+          "bytes": 493238806,
+          "content_sha256": "fe13afa32fda15d3b5707acebe5fbaf01441c34a2b226a704b411cc8e8ab15ef"
+        },
+        {
+          "file": "train/part_00013.parquet",
+          "bytes": 492331729,
+          "content_sha256": "7f6e08e9308937546fac3be2e4c590ec06aaae6b0d4d15afdc580d2b57ec2fa2"
+        },
+        {
+          "file": "train/part_00014.parquet",
+          "bytes": 496527082,
+          "content_sha256": "3b183c48e8cd85122c40dddddba01cf816b747f2cc7f0bc41814a11cc60ba642"
+        },
+        {
+          "file": "train/part_00015.parquet",
+          "bytes": 495870355,
+          "content_sha256": "a4b4983fc6f71cbd89e9a38863cd4b50ae6430a2c3074804a28f0ab581e0f0d4"
+        },
+        {
+          "file": "train/part_00016.parquet",
+          "bytes": 373686609,
+          "content_sha256": "c70e307fb68b6830675f8df71149c2c7f119b449821085ddec5e0f74f87e7350"
+        },
+        {
+          "file": "val/part_00000.parquet",
+          "bytes": 4952941,
+          "content_sha256": "383a7d1348f61cb084544e8f1b55927fc2b78feca0e9e9261563f7be964bf4cf"
+        }
+      ],
+      "fingerprint": "35c6a7adc47ac91e44da4ac63e062812c5f4cd350ad2e85cf2c18f373b17e3bd",
+      "built_at": "2026-11-27T12:27:47+00:00"
+    },
+    {
+      "name": "gsm8k",
+      "kind": "rl",
+      "pipeline_version": "1.1",
+      "spec": {
+        "registry": "gsm8k"
+      },
+      "inputs": [
+        {
+          "registry": "gsm8k",
+          "desc": "GSM8K train (7.5K problems, calculator tool calls, answer after ####)"
+        }
+      ],
+      "counts": {
+        "raw": 7473,
+        "empty": 0,
+        "filtered": 0,
+        "duplicates": 0,
+        "contaminated": 2,
+        "train": 7098,
+        "val": 373
+      },
+      "train_chars": 3665285,
+      "decontamination": {
+        "suites": [
+          {
+            "file": "code_val.jsonl",
+            "dir": "val",
+            "sha256": "2d8b9a099ac3cee47d71c8ca27f4958eeafb34da17b54eccdc84289b9f9909e1"
+          },
+          {
+            "file": "math_val.jsonl",
+            "dir": "val",
+            "sha256": "51f486f5817e0890d6d12718afe7f50489f28c8626777a0e3c5add9c2c014a32"
+          }
+        ],
+        "ngram": 13,
+        "ngram_short": 8,
+        "removed": 2,
+        "examples": [],
+        "exclude": "b8786a68a95c15d9a7ebc8e486054934276d301477a384954d08a7d1559053f3",
+        "excluded": 2
+      },
+      "data_flops": 0.0,
+      "outputs": [
+        {
+          "file": "train.jsonl",
+          "bytes": 6699724,
+          "content_sha256": "882be528cfbba3b14f027bfea768f1e3ae8c86510a7ea4ab985d4e22131f7d0f"
+        },
+        {
+          "file": "val.jsonl",
+          "bytes": 358126,
+          "content_sha256": "af85e198c9c4b068f00089a6bf34dfc79020c166210dee3b4815bf45c90e78db"
+        }
+      ],
+      "fingerprint": "e03f6abf66c5ba950e6c2640156436f1f55d9b1f4acce45d08c777a286b96760",
+      "built_at": "2026-12-13T09:38:10+00:00"
+    },
+    {
+      "name": "mbpp",
+      "kind": "rl",
+      "pipeline_version": "1.1",
+      "spec": {
+        "registry": "mbpp"
+      },
+      "inputs": [
+        {
+          "registry": "mbpp",
+          "desc": "MBPP train/prompt/validation splits (474 problems, never the test split)"
+        }
+      ],
+      "counts": {
+        "raw": 474,
+        "empty": 0,
+        "filtered": 0,
+        "duplicates": 0,
+        "contaminated": 32,
+        "train": 420,
+        "val": 22
+      },
+      "train_chars": 152071,
+      "decontamination": {
+        "suites": [
+          {
+            "file": "code_val.jsonl",
+            "dir": "val",
+            "sha256": "2d8b9a099ac3cee47d71c8ca27f4958eeafb34da17b54eccdc84289b9f9909e1"
+          },
+          {
+            "file": "math_val.jsonl",
+            "dir": "val",
+            "sha256": "51f486f5817e0890d6d12718afe7f50489f28c8626777a0e3c5add9c2c014a32"
+          }
+        ],
+        "ngram": 13,
+        "ngram_short": 8,
+        "removed": 32,
+        "examples": [],
+        "exclude": "3d68bf343c3ed5f831d751a8729d0c4ec9905db88aa75ea6127d425a7097ec17",
+        "excluded": 32
+      },
+      "data_flops": 0.0,
+      "outputs": [
+        {
+          "file": "train.jsonl",
+          "bytes": 193159,
+          "content_sha256": "3ad247516402eef1dc4952bec8cb1be1a3dc3ac80a9f841a99b3dd6f5067abf3"
+        },
+        {
+          "file": "val.jsonl",
+          "bytes": 9829,
+          "content_sha256": "36a7b7dec6892340c469b09ad44d5e36dea615a0827c561adcbc9a1b65252ef6"
+        }
+      ],
+      "fingerprint": "8261ef1acc2f7790fd286425fe61614cc118791fea6c8a88fb424415e6da0f82",
+      "built_at": "2026-12-13T09:38:52+00:00"
+    },
+    {
+      "name": "tinygsm",
+      "kind": "rl",
+      "pipeline_version": "1.1",
+      "spec": {
+        "registry": "tinygsm",
+        "max_docs": 50000
+      },
+      "inputs": [
+        {
+          "registry": "tinygsm",
+          "desc": "TinyGSM, first shard (~700K problems with Python solutions, python_math format; LLM-generated)"
+        }
+      ],
+      "counts": {
+        "raw": 696830,
+        "empty": 0,
+        "filtered": 0,
+        "duplicates": 17197,
+        "contaminated": 55,
+        "train": 50000,
+        "val": 500
+      },
+      "train_chars": 36943553,
+      "decontamination": {
+        "suites": [
+          {
+            "file": "code_val.jsonl",
+            "dir": "val",
+            "sha256": "2d8b9a099ac3cee47d71c8ca27f4958eeafb34da17b54eccdc84289b9f9909e1"
+          },
+          {
+            "file": "math_val.jsonl",
+            "dir": "val",
+            "sha256": "51f486f5817e0890d6d12718afe7f50489f28c8626777a0e3c5add9c2c014a32"
+          }
+        ],
+        "ngram": 13,
+        "ngram_short": 8,
+        "removed": 55,
+        "examples": [],
+        "exclude": "7090ad94321b1ad733937e74ef1d2825074683149cbf6c90be5336966fe68aef",
+        "excluded": 55
+      },
+      "data_flops": 0.0,
+      "outputs": [
+        {
+          "file": "train.jsonl",
+          "bytes": 42133957,
+          "content_sha256": "f5470b76e36dd01ab5a28230d3d66e610ac5cfb2adafd7307a81616cd3086aa9"
+        },
+        {
+          "file": "val.jsonl",
+          "bytes": 414996,
+          "content_sha256": "c10ca026864941b2c62c049f191c4698f61ddfd80e74cfa1c97da2a6ad976ea6"
+        }
+      ],
+      "fingerprint": "063b14ebd41271d7864b6ee92792b0f76bc4bb74729040fb49559e7cb0309eac",
+      "built_at": "2026-12-13T09:38:52+00:00"
+    },
+    {
+      "name": "gsm8k_filtered",
+      "kind": "sft",
+      "pipeline_version": "1.1",
+      "spec": {
+        "registry": "gsm8k",
+        "filter": "filters:gsm8kfilter"
+      },
+      "inputs": [
+        {
+          "registry": "gsm8k",
+          "desc": "GSM8K train (7.5K problems, calculator tool calls, answer after ####)"
+        }
+      ],
+      "counts": {
+        "raw": 7473,
+        "empty": 0,
+        "filtered": 6246,
+        "duplicates": 0,
+        "contaminated": 0,
+        "train": 1166,
+        "val": 61
+      },
+      "train_chars": 361754,
+      "decontamination": {
+        "suites": [
+          {
+            "file": "code_val.jsonl",
+            "dir": "val",
+            "sha256": "2d8b9a099ac3cee47d71c8ca27f4958eeafb34da17b54eccdc84289b9f9909e1"
+          },
+          {
+            "file": "math_val.jsonl",
+            "dir": "val",
+            "sha256": "51f486f5817e0890d6d12718afe7f50489f28c8626777a0e3c5add9c2c014a32"
+          }
+        ],
+        "ngram": 13,
+        "ngram_short": 8,
+        "removed": 0,
+        "examples": []
+      },
+      "data_flops": 0.0,
+      "outputs": [
+        {
+          "file": "train.jsonl",
+          "bytes": 766764,
+          "content_sha256": "adadfd2437326955cbc19092f0915f97e7b265d68034296a87d682a511bcf630"
+        },
+        {
+          "file": "val.jsonl",
+          "bytes": 41150,
+          "content_sha256": "620ed310a0f220855554df244cda1d2640ab247d0d696eac7f3b840bfc5453f1"
+        }
+      ],
+      "fingerprint": "a77ce5fb7ee9e73baf313483a8b9e65f3cb085545bbfe1b34e35a563f7293cba",
+      "built_at": "2026-12-01T20:00:41+00:00"
+    },
+    {
+      "name": "mbpp_filtered",
+      "kind": "sft",
+      "pipeline_version": "1.1",
+      "spec": {
+        "registry": "mbpp",
+        "filter": "filters:mbppfilter"
+      },
+      "inputs": [
+        {
+          "registry": "mbpp",
+          "desc": "MBPP train/prompt/validation splits (474 problems, never the test split)"
+        }
+      ],
+      "counts": {
+        "raw": 474,
+        "empty": 0,
+        "filtered": 263,
+        "duplicates": 0,
+        "contaminated": 1,
+        "train": 200,
+        "val": 10
+      },
+      "train_chars": 57672,
+      "decontamination": {
+        "suites": [
+          {
+            "file": "code_val.jsonl",
+            "dir": "val",
+            "sha256": "2d8b9a099ac3cee47d71c8ca27f4958eeafb34da17b54eccdc84289b9f9909e1"
+          },
+          {
+            "file": "math_val.jsonl",
+            "dir": "val",
+            "sha256": "51f486f5817e0890d6d12718afe7f50489f28c8626777a0e3c5add9c2c014a32"
+          }
+        ],
+        "ngram": 13,
+        "ngram_short": 8,
+        "removed": 1,
+        "examples": [
+          {
+            "eval_items": [
+              "mbpp_easy/15"
+            ],
+            "text": "Write a function to split a string at uppercase letters.\nYour code should pass this test:\nassert split_upperstring(\"PythonProgramLanguage\")==['Python','Program','Language']\n```python\nimport re\ndef spl"
+          }
+        ]
+      },
+      "data_flops": 0.0,
+      "outputs": [
+        {
+          "file": "train.jsonl",
+          "bytes": 76419,
+          "content_sha256": "021036c1911eeb5e401eb3c4d573b25737952ce7e39ac353b742a77f185549c3"
+        },
+        {
+          "file": "val.jsonl",
+          "bytes": 3642,
+          "content_sha256": "b5657b8edb2855c57042e95da9260ea50caa255ec012373d8f00f9b6a76d91d2"
+        }
+      ],
+      "fingerprint": "b776aee624a4e14b75fa33dfbb5acb9af383d0cb7400dc05010201294c18f3c2",
+      "built_at": "2026-12-01T20:00:43+00:00"
+    },
+    {
+      "name": "smoltalk_code",
+      "kind": "sft",
+      "pipeline_version": "1.1",
+      "spec": {
+        "registry": "smoltalk",
+        "max_docs": 23000,
+        "filter": "filters:smoltalk_code"
+      },
+      "inputs": [
+        {
+          "registry": "smoltalk",
+          "desc": "smol-smoltalk general chat (460K conversations; LLM-generated)"
+        }
+      ],
+      "counts": {
+        "raw": 460341,
+        "empty": 0,
+        "filtered": 418696,
+        "duplicates": 0,
+        "contaminated": 1,
+        "train": 23000,
+        "val": 500
+      },
+      "train_chars": 29640899,
+      "decontamination": {
+        "suites": [
+          {
+            "file": "code_val.jsonl",
+            "dir": "val",
+            "sha256": "2d8b9a099ac3cee47d71c8ca27f4958eeafb34da17b54eccdc84289b9f9909e1"
+          },
+          {
+            "file": "math_val.jsonl",
+            "dir": "val",
+            "sha256": "51f486f5817e0890d6d12718afe7f50489f28c8626777a0e3c5add9c2c014a32"
+          }
+        ],
+        "ngram": 13,
+        "ngram_short": 8,
+        "removed": 1,
+        "examples": [
+          {
+            "eval_items": [
+              "mbpp_easy/436"
+            ],
+            "text": "Write a Python function to return the negative index of a given number from the end of a sequence, where the sequence can be a string, a list, or a tuple. Also, handle the case where the number is not"
+          }
+        ]
+      },
+      "data_flops": 0.0,
+      "outputs": [
+        {
+          "file": "train.jsonl",
+          "bytes": 32239588,
+          "content_sha256": "08e977ea6c47486e16307d15824f75e81f939068279a8a4d154c47b0936ead8a"
+        },
+        {
+          "file": "val.jsonl",
+          "bytes": 693748,
+          "content_sha256": "2a619d42d4195da961abc670dacffafdd333da6cffc7c24889d40f0fac144450"
+        }
+      ],
+      "fingerprint": "e879a0abe43ee970c47f5c77596642768d79a4d5bc83d06175ada32e7e0da1f5",
+      "built_at": "2026-12-01T20:02:50+00:00"
+    },
+    {
+      "name": "tinygsm_filtered",
+      "kind": "sft",
+      "pipeline_version": "1.1",
+      "spec": {
+        "registry": "tinygsm",
+        "max_docs": 200000,
+        "filter": "filters:tinygsmfilter"
+      },
+      "inputs": [
+        {
+          "registry": "tinygsm",
+          "desc": "TinyGSM, first shard (~700K problems with Python solutions, python_math format; LLM-generated)"
+        }
+      ],
+      "counts": {
+        "raw": 696830,
+        "empty": 0,
+        "filtered": 557808,
+        "duplicates": 6825,
+        "contaminated": 1,
+        "train": 131696,
+        "val": 500
+      },
+      "train_chars": 73221082,
+      "decontamination": {
+        "suites": [
+          {
+            "file": "code_val.jsonl",
+            "dir": "val",
+            "sha256": "2d8b9a099ac3cee47d71c8ca27f4958eeafb34da17b54eccdc84289b9f9909e1"
+          },
+          {
+            "file": "math_val.jsonl",
+            "dir": "val",
+            "sha256": "51f486f5817e0890d6d12718afe7f50489f28c8626777a0e3c5add9c2c014a32"
+          }
+        ],
+        "ngram": 13,
+        "ngram_short": 8,
+        "removed": 1,
+        "examples": [
+          {
+            "eval_items": [
+              "gsm8k_easy/733"
+            ],
+            "text": "Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nLeo and Nora sold lemonade at a stand. Leo sold 15 cups at 25 cents each and Nora sold 20 cups at 2"
+          }
+        ]
+      },
+      "data_flops": 0.0,
+      "outputs": [
+        {
+          "file": "train.jsonl",
+          "bytes": 86172380,
+          "content_sha256": "93f11aabcdfbe41834336ee1069883d8b2d0c232b59649c4992d325013187dcf"
+        },
+        {
+          "file": "val.jsonl",
+          "bytes": 325104,
+          "content_sha256": "03a4c63196a7f112b6b9042b95736fdc8025e6adb0562a4112ecc415cf1fcb30"
+        }
+      ],
+      "fingerprint": "027703f8d1bb354f8bc1eab5591defb82701515b5e6c4e7130dcb8d7dc4426b6",
+      "built_at": "2026-12-01T20:01:30+00:00"
+    }
+  ],
+  "problems": []
+}
