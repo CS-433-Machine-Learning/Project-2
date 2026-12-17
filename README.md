@@ -54,7 +54,8 @@ This writes the scores to `results/d12_final.json` and the package to `submissio
 
 - **Time:** the course estimates about 5 hours of training on one A100 for the full budget.
   `runs/kuma_job.sh` reserves 12 hours on 4 L40S GPUs, which also covers the data and the evaluation.
-- **Disk:** about 70 GB (our estimate). 17 GB are downloads for pretraining, the rest is the
+  Our re-run took 6 h 17 min on 4 L40S, from data preparation to evaluation.
+- **Disk:** 62 GB in our re-run. 17 GB are downloads for pretraining, the rest is the
   filtered data and the checkpoints.
 - **Randomness:** GPU training is not identical from run to run. Our own re-run of this script
   scored 30.4 instead of 32.9.
@@ -127,7 +128,7 @@ The run numbers are those of the report. Every score is on the validation set.
 | **6** | `6_rl.sh` | 5d with RL, **submitted** | `d12_semi_light_sft_rl_step001489.json` | **32.9** |
 | 6, again | `experiment.sh` | The whole recipe from scratch | `d12_final.json` | 30.4 |
 
-`5b_more_sft.sh` has no result here and is not part of the report.
+`5b_more_sft.sh` was cancelled before it ran, so it has no result.
 
 **Reusing a pretrained model.** Runs 2 and 3 only redo the SFT on the model of run 1, and runs 5c
 to 5e on the model of run 5a. Set `SKIP_PRETRAIN=1`, the tag to start from and a new tag.
