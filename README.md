@@ -32,11 +32,11 @@ them and remove overlaps with the evaluation. Data, tokenizer and checkpoints go
 export NANOCHAT_BASE_DIR=/scratch/$USER/nanochat
 ```
 
-**Evaluate the submitted model** (a few minutes on one GPU). The model is on the branch
-`submission-model`.
+**Evaluate the submitted model** (a few minutes on one GPU). The model is in `submission/` and is
+stored with Git LFS.
 
 ```bash
-git switch submission-model && git lfs pull
+git lfs pull
 uv sync --extra gpu && source .venv/bin/activate
 python -m scripts.evaluate --submission submission/
 ```
@@ -91,7 +91,7 @@ TAG=smoke DEPTH=4 PRETRAIN_STEPS=10 SFT_STEPS=5 RL_MATH_TOKENS=2e4 RL_CODE_TOKEN
 | `runs/` | One script per experiment, and `kuma_job.sh` to submit them |
 | `results/` | Scores and compute of every run, and the answers of the RL checkpoints of run 6 (`*_outputs.jsonl`) |
 | `analysis/` | Exploration of FineWeb, token counts and simulation of the data loader. `plot_rl.py` draws Figure 1 of the report and `check_overlap.py` searches for reworded validation problems (Appendix B) |
-| `submission/` | The submitted model, its data card and its runner (branch `submission-model`) |
+| `submission/` | The submitted model, its data card and its runner |
 
 `nanochat/`, `scripts/`, `tasks/` and `solvers/` are otherwise the code of the course, which is
 based on [nanochat](https://github.com/karpathy/nanochat) (MIT license).
