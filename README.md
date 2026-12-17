@@ -90,7 +90,7 @@ TAG=smoke DEPTH=4 PRETRAIN_STEPS=10 SFT_STEPS=5 RL_MATH_TOKENS=2e4 RL_CODE_TOKEN
 | `configs/plans/` | Budget plans for `scripts/plan_budget.py` |
 | `runs/` | One script per experiment, and `kuma_job.sh` to submit them |
 | `results/` | Scores and compute of every run, and the answers of the RL checkpoints of run 6 (`*_outputs.jsonl`) |
-| `analysis/` | Exploration of FineWeb, token counts and simulation of the data loader |
+| `analysis/` | Exploration of FineWeb, token counts and simulation of the data loader. `plot_rl.py` draws Figure 1 of the report and `check_overlap.py` searches for reworded validation problems (Appendix B) |
 | `submission/` | The submitted model, its data card and its runner (branch `submission-model`) |
 
 `nanochat/`, `scripts/`, `tasks/` and `solvers/` are otherwise the code of the course, which is
