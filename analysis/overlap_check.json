@@ -1,0 +1,274 @@
+{
+ "min_similarity": 0.5,
+ "min_similarity_mbpp": 0.75,
+ "pipeline": {
+  "sft/gsm8k_filtered": {
+   "counts": {
+    "raw": 7473,
+    "empty": 0,
+    "filtered": 6246,
+    "duplicates": 0,
+    "contaminated": 0,
+    "train": 1166,
+    "val": 61
+   },
+   "examples": []
+  },
+  "sft/tinygsm_filtered": {
+   "counts": {
+    "raw": 696830,
+    "empty": 0,
+    "filtered": 557808,
+    "duplicates": 6825,
+    "contaminated": 1,
+    "train": 131696,
+    "val": 500
+   },
+   "examples": [
+    {
+     "eval_items": [
+      "gsm8k_easy/733"
+     ],
+     "text": "Write a Python function `solution()` that computes and returns the numerical answer to this problem.\nLeo and Nora sold lemonade at a stand. Leo sold 15 cups at 25 cents each and Nora sold 20 cups at 2"
+    }
+   ]
+  },
+  "sft/mbpp_filtered": {
+   "counts": {
+    "raw": 474,
+    "empty": 0,
+    "filtered": 263,
+    "duplicates": 0,
+    "contaminated": 1,
+    "train": 200,
+    "val": 10
+   },
+   "examples": [
+    {
+     "eval_items": [
+      "mbpp_easy/15"
+     ],
+     "text": "Write a function to split a string at uppercase letters.\nYour code should pass this test:\nassert split_upperstring(\"PythonProgramLanguage\")==['Python','Program','Language']\n```python\nimport re\ndef spl"
+    }
+   ]
+  },
+  "sft/smoltalk_code": {
+   "counts": {
+    "raw": 460341,
+    "empty": 0,
+    "filtered": 418696,
+    "duplicates": 0,
+    "contaminated": 1,
+    "train": 23000,
+    "val": 500
+   },
+   "examples": [
+    {
+     "eval_items": [
+      "mbpp_easy/436"
+     ],
+     "text": "Write a Python function to return the negative index of a given number from the end of a sequence, where the sequence can be a string, a list, or a tuple. Also, handle the case where the number is not"
+    }
+   ]
+  },
+  "rl/gsm8k": {
+   "counts": {
+    "raw": 7473,
+    "empty": 0,
+    "filtered": 0,
+    "duplicates": 0,
+    "contaminated": 2,
+    "train": 7098,
+    "val": 373
+   },
+   "examples": []
+  },
+  "rl/tinygsm": {
+   "counts": {
+    "raw": 696830,
+    "empty": 0,
+    "filtered": 0,
+    "duplicates": 17197,
+    "contaminated": 55,
+    "train": 50000,
+    "val": 500
+   },
+   "examples": []
+  },
+  "rl/mbpp": {
+   "counts": {
+    "raw": 474,
+    "empty": 0,
+    "filtered": 0,
+    "duplicates": 0,
+    "contaminated": 32,
+    "train": 420,
+    "val": 22
+   },
+   "examples": []
+  }
+ },
+ "candidates": [
+  {
+   "source": "sft/tinygsm_filtered",
+   "eval": "gsm8k_easy/595",
+   "similarity": 0.5,
+   "eval_text": "Jerry is twice as old as he was 5 years ago. How old will Jerry be in 3 years?",
+   "train_text": "John is twice as old as his sister. In 5 years, John will be 3 times as old as his sister. How old is John now?"
+  },
+  {
+   "source": "rl/mbpp",
+   "eval": "mbpp_easy/258",
+   "similarity": 0.88,
+   "eval_text": "Write a function to find number of odd elements in the given list using lambda function.",
+   "train_text": "Write a function to find number of even elements in the given list using lambda function."
+  },
+  {
+   "source": "rl/mbpp",
+   "eval": "mbpp_easy/479",
+   "similarity": 0.86,
+   "eval_text": "Write a python function to find the first digit of a given number.",
+   "train_text": "Write a python function to find the first digit in factorial of a given number."
+  },
+  {
+   "source": "rl/mbpp, same function name",
+   "eval": "mbpp_easy/479",
+   "similarity": 0.86,
+   "eval_text": "Write a python function to find the first digit of a given number.",
+   "train_text": "Write a python function to find the first digit in factorial of a given number."
+  },
+  {
+   "source": "rl/mbpp + sft/mbpp_filtered",
+   "eval": "mbpp_easy/456",
+   "similarity": 0.77,
+   "eval_text": "Write a function to reverse each string in a given list of string values.",
+   "train_text": "Write a function to reverse each list in a given list of lists."
+  },
+  {
+   "source": "rl/mbpp + sft/mbpp_filtered, same function name",
+   "eval": "mbpp_easy/40",
+   "similarity": 0.61,
+   "eval_text": "Write a function to find frequency of the elements in a given list of lists using collections module.",
+   "train_text": "Write a function to find the frequency of each element in the given list."
+  },
+  {
+   "source": "rl/mbpp + sft/mbpp_filtered",
+   "eval": "mbpp_easy/435",
+   "similarity": 0.86,
+   "eval_text": "Write a python function to find the last digit of a given number.",
+   "train_text": "Write a python function to find the last digit in factorial of a given number."
+  },
+  {
+   "source": "rl/mbpp + sft/mbpp_filtered",
+   "eval": "mbpp_easy/135",
+   "similarity": 0.8,
+   "eval_text": "Write a function to find the nth hexagonal number.",
+   "train_text": "Write a function to find the nth nonagonal number."
+  },
+  {
+   "source": "rl/mbpp",
+   "eval": "mbpp_easy/496",
+   "similarity": 0.89,
+   "eval_text": "Write a function to find the smallest integers from a given list of numbers using heap queue algorithm.",
+   "train_text": "Write a function to find the largest integers from a given list of numbers using heap queue algorithm."
+  },
+  {
+   "source": "rl/mbpp",
+   "eval": "mbpp_easy/476",
+   "similarity": 0.78,
+   "eval_text": "Write a python function to find the sum of the largest and smallest value in a given array.",
+   "train_text": "Write a python function to find the difference between largest and smallest value in a given array."
+  },
+  {
+   "source": "rl/mbpp + sft/mbpp_filtered, same function name",
+   "eval": "mbpp_easy/273",
+   "similarity": 0.29,
+   "eval_text": "Write a function that takes in two tuples and subtracts the elements of the first tuple by the elements of the second tuple with the same index.",
+   "train_text": "Write a function to substract the elements of the given nested tuples."
+  },
+  {
+   "source": "rl/mbpp + sft/mbpp_filtered, same function name",
+   "eval": "mbpp_easy/101",
+   "similarity": 0.35,
+   "eval_text": "Write a function to find the kth element in the given array using 1-based indexing.",
+   "train_text": "Write a python function to remove the k'th element from a given list."
+  },
+  {
+   "source": "rl/mbpp",
+   "eval": "mbpp_easy/98",
+   "similarity": 0.82,
+   "eval_text": "Write a function to multiply all the numbers in a list and divide with the length of the list.",
+   "train_text": "Write a function to add all the numbers in a list and divide it with the length of the list."
+  },
+  {
+   "source": "rl/mbpp",
+   "eval": "mbpp_easy/62",
+   "similarity": 0.75,
+   "eval_text": "Write a python function to find smallest number in a list.",
+   "train_text": "Write a function to find the second smallest number in a list."
+  },
+  {
+   "source": "rl/mbpp + sft/mbpp_filtered, same function name",
+   "eval": "mbpp_easy/162",
+   "similarity": 0.5,
+   "eval_text": "Write a function to calculate the sum (n - 2*i) from i=0 to n // 2, for instance n + (n-2) + (n-4)... (until n-x =< 0).",
+   "train_text": "Write a function to calculate the sum of series 1\u00b3+2\u00b3+3\u00b3+\u2026.+n\u00b3."
+  },
+  {
+   "source": "rl/mbpp",
+   "eval": "mbpp_easy/439",
+   "similarity": 0.79,
+   "eval_text": "Write a function to join a list of multiple integers into a single integer.",
+   "train_text": "Write a python function to convert a list of multiple integers into a single integer."
+  },
+  {
+   "source": "rl/mbpp",
+   "eval": "mbpp_easy/453",
+   "similarity": 0.77,
+   "eval_text": "Write a python function to find the sum of even factors of a number.",
+   "train_text": "Write a python function to find sum of odd factors of a number."
+  },
+  {
+   "source": "rl/mbpp, same function name",
+   "eval": "mbpp_easy/271",
+   "similarity": 0.54,
+   "eval_text": "Write a python function that takes in an integer n and finds the sum of the first n even natural numbers that are raised to the fifth power.",
+   "train_text": "Write a python function to find the sum of fourth power of first n even natural numbers."
+  },
+  {
+   "source": "rl/mbpp + sft/mbpp_filtered",
+   "eval": "mbpp_easy/420",
+   "similarity": 0.88,
+   "eval_text": "Write a python function to find the cube sum of first n even natural numbers.",
+   "train_text": "Write a python function to find the cube sum of first n odd natural numbers."
+  },
+  {
+   "source": "rl/mbpp + sft/mbpp_filtered, same function name",
+   "eval": "mbpp_easy/420",
+   "similarity": 0.88,
+   "eval_text": "Write a python function to find the cube sum of first n even natural numbers.",
+   "train_text": "Write a python function to find the cube sum of first n odd natural numbers."
+  },
+  {
+   "source": "rl/mbpp + sft/mbpp_filtered, same function name",
+   "eval": "mbpp_easy/56",
+   "similarity": 0.22,
+   "eval_text": "Write a python function to check if a given number is one less than twice its reverse.",
+   "train_text": "Write a python function to accept the strings which contains all vowels."
+  },
+  {
+   "source": "rl/mbpp, same function name",
+   "eval": "mbpp_easy/56",
+   "similarity": 0.2,
+   "eval_text": "Write a python function to check if a given number is one less than twice its reverse.",
+   "train_text": "Write a python function to check whether an array can be sorted or not by picking only the corner elements."
+  },
+  {
+   "source": "rl/mbpp",
+   "eval": "mbpp_easy/415",
+   "similarity": 0.88,
+   "eval_text": "Write a python function to find a pair with highest product from a given array of integers.",
+   "train_text": "Write a function to find a pair with the highest product from a given array of integers."
+  }
+ ]
+}
